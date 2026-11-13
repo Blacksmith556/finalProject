@@ -1,0 +1,28 @@
+name: P4_sweep
+description: Single straight oblique pass, left to right
+joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+ready_positions: [0.0, 0.35, 2.3, 0.0, 0.9, 0.0]
+dwell_s: 0.5
+camera_mount_xyz: [0.0, -0.06, -0.03]
+camera_mount_rpy: [0.35, 0.0, 0.0]
+waypoints:
+- positions: [1.07665, -0.36772, 1.46701, 0.75262, 0.97525, 0.22636]
+  time_from_start: 5.715
+  camera_position: [0.17, 0.25, 0.33]
+  camera_quat_xyzw: [0.22731, 0.90913, -0.05737, 0.34427]
+- positions: [0.74665, 0.05681, 1.9331, 0.76447, 0.61487, 0.2916]
+  time_from_start: 10.491
+  camera_position: [0.17, 0.125, 0.33]
+  camera_quat_xyzw: [0.32777, 0.88362, 0.04703, 0.33101]
+- positions: [-0.60176, 0.41035, 2.4505, 1.91811, 0.2973, 0.52476]
+  time_from_start: 15.66
+  camera_position: [0.17, 0.0, 0.33]
+  camera_quat_xyzw: [0.93541, 0.12944, 0.32591, 0.0451]
+- positions: [-1.19101, 0.06691, 2.35963, 2.23521, 0.6215, 0.52672]
+  time_from_start: 19.424
+  camera_position: [0.17, -0.125, 0.33]
+  camera_quat_xyzw: [-0.90501, 0.26303, -0.2939, 0.15938]
+- positions: [-1.35134, -0.35996, 1.86038, 2.15771, 0.88643, 0.48446]
+  time_from_start: 24.348
+  camera_position: [0.17, -0.25, 0.33]
+  camera_quat_xyzw: [-0.90003, 0.26103, -0.26864, 0.22281]

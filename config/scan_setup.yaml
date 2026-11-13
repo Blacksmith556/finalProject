@@ -1,0 +1,25 @@
+table:
+  z: 0.0
+  workspace_x: [0.25, 0.55]
+  workspace_y: [-0.20, 0.20]
+  clearance: 0.05
+
+target_center: [0.40, 0.0, 0.04]
+
+objects:
+  - {center: [0.33, -0.10], radius: 0.035, height: 0.10}
+  - {center: [0.45, 0.08], radius: 0.035, height: 0.10}
+  - {center: [0.50, -0.12], radius: 0.035, height: 0.10}
+
+camera:
+  mount_xyz: [0.0, -0.06, -0.03]
+  mount_rpy: [0.35, 0.0, 0.0]
+  hfov_deg: 69.0
+  vfov_deg: 42.0
+  min_range: 0.20
+  max_range: 1.00
+
+motion:
+  velocity_scaling: 0.3
+  acceleration_scaling: 0.3
+  dwell_s: 0.5

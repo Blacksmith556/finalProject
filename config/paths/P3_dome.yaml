@@ -1,0 +1,36 @@
+name: P3_dome
+description: Two elevation rings (35 and 65 deg) around the workspace
+joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+ready_positions: [0.0, 0.35, 2.3, 0.0, 0.9, 0.0]
+dwell_s: 0.5
+camera_mount_xyz: [0.0, -0.06, -0.03]
+camera_mount_rpy: [0.35, 0.0, 0.0]
+waypoints:
+- positions: [-0.72821, -0.78994, 1.27324, -0.74803, -1.91439, -0.12294]
+  time_from_start: 6.345
+  camera_position: [0.3103, -0.2463, 0.2235]
+  camera_quat_xyzw: [-0.31483, 0.82926, 0.3496, 0.30165]
+- positions: [-0.73631, -0.13487, 2.36785, -0.14364, -1.19358, -0.11074]
+  time_from_start: 13.397
+  camera_position: [0.1593, -0.1038, 0.2235]
+  camera_quat_xyzw: [0.09525, 0.88188, 0.22736, 0.40189]
+- positions: [1.05107, -0.42894, 2.26946, 0.26076, 0.63218, -0.15358]
+  time_from_start: 19.481
+  camera_position: [0.1593, 0.1038, 0.2235]
+  camera_quat_xyzw: [-0.31812, 0.828, -0.32278, 0.33019]
+- positions: [0.77052, -1.02245, 0.94053, 0.7908, 1.31809, -0.20128]
+  time_from_start: 27.201
+  camera_position: [0.3103, 0.2463, 0.2235]
+  camera_quat_xyzw: [0.20439, 0.86314, -0.38583, 0.25366]
+- positions: [0.31747, -0.41932, 1.40188, 1.14276, 0.83465, -0.02523]
+  time_from_start: 32.025
+  camera_position: [0.3131, 0.1036, 0.33]
+  camera_quat_xyzw: [0.50777, 0.83386, -0.06925, 0.20506]
+- positions: [-0.24243, -0.08089, 1.91047, 1.60522, 0.38611, 0.23155]
+  time_from_start: 36.991
+  camera_position: [0.2648, 0.0, 0.33]
+  camera_quat_xyzw: [0.83065, 0.513, 0.18415, 0.11373]
+- positions: [-0.60724, -0.41265, 1.62629, 1.94917, 0.77292, 0.29206]
+  time_from_start: 40.829
+  camera_position: [0.3131, -0.1036, 0.33]
+  camera_quat_xyzw: [-0.94407, -0.24875, -0.17678, 0.12488]

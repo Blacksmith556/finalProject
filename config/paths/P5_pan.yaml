@@ -1,0 +1,28 @@
+name: P5_pan
+description: Fixed camera position, rotate to look across the table
+joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+ready_positions: [0.0, 0.35, 2.3, 0.0, 0.9, 0.0]
+dwell_s: 0.5
+camera_mount_xyz: [0.0, -0.06, -0.03]
+camera_mount_rpy: [0.35, 0.0, 0.0]
+waypoints:
+- positions: [-0.50901, 0.20759, 1.97632, 1.9702, 0.76894, 0.58266]
+  time_from_start: 5.965
+  camera_position: [0.22, 0.0, 0.42]
+  camera_quat_xyzw: [-0.92972, -0.1855, -0.3044, 0.09246]
+- positions: [-0.12477, 0.19696, 1.70396, 1.16325, 0.70388, 0.39197]
+  time_from_start: 10.002
+  camera_position: [0.22, -0.0, 0.42]
+  camera_quat_xyzw: [0.77788, 0.54193, 0.14422, 0.28357]
+- positions: [-0.09144, 0.0611, 1.57358, 1.13657, 1.0847, 0.32632]
+  time_from_start: 12.763
+  camera_position: [0.22, -0.0, 0.42]
+  camera_quat_xyzw: [0.80904, 0.55581, -0.02136, 0.18992]
+- positions: [-0.43642, 0.06992, 1.78741, 1.79981, 1.09922, 0.47681]
+  time_from_start: 16.47
+  camera_position: [0.22, 0.0, 0.42]
+  camera_quat_xyzw: [-0.93045, -0.31263, -0.13896, 0.13121]
+- positions: [-0.32919, 0.15844, 1.75167, 1.54298, 0.84559, 0.46131]
+  time_from_start: 18.965
+  camera_position: [0.22, -0.0, 0.42]
+  camera_quat_xyzw: [0.89427, 0.39981, 0.18356, 0.08207]

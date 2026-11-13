@@ -1,0 +1,32 @@
+name: P1_raster
+description: Top-down lawnmower grid at 40 cm height
+joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+ready_positions: [0.0, 0.35, 2.3, 0.0, 0.9, 0.0]
+dwell_s: 0.5
+camera_mount_xyz: [0.0, -0.06, -0.03]
+camera_mount_rpy: [0.35, 0.0, 0.0]
+waypoints:
+- positions: [0.29403, -0.50165, 1.02171, 1.40595, 1.30863, 0.49844]
+  time_from_start: 7.08
+  camera_position: [0.32, 0.16, 0.4]
+  camera_quat_xyzw: [0.76987, 0.6382, 0.0, 0.0]
+- positions: [-0.18639, -0.35567, 1.23929, 1.41612, 1.23108, 0.46584]
+  time_from_start: 10.501
+  camera_position: [0.32, 0.0, 0.4]
+  camera_quat_xyzw: [0.88999, 0.45599, -0.0, 0.0]
+- positions: [-0.62949, -0.50567, 1.01935, 1.4229, 1.29861, 0.44371]
+  time_from_start: 13.938
+  camera_position: [0.32, -0.16, 0.4]
+  camera_quat_xyzw: [0.96709, 0.25444, 0.0, 0.0]
+- positions: [-0.473, -1.03257, 0.01867, 1.2115, 2.2841, 2.04398]
+  time_from_start: 20.703
+  camera_position: [0.46, -0.16, 0.4]
+  camera_quat_xyzw: [-0.83745, 0.54651, -0.0, 0.0]
+- positions: [-0.15579, -0.80425, 0.4675, 1.22185, 1.99808, 1.87903]
+  time_from_start: 25.398
+  camera_position: [0.46, -0.0, 0.4]
+  camera_quat_xyzw: [0.9569, -0.29043, -0.0, 0.0]
+- positions: [0.19875, -0.99398, 0.10502, 1.24448, 2.26432, 2.1576]
+  time_from_start: 29.668
+  camera_position: [0.46, 0.16, 0.4]
+  camera_quat_xyzw: [-0.95969, 0.28107, -0.0, 0.0]

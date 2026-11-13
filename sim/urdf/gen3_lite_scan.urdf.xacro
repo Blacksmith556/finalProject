@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="gen3_lite">
+  <xacro:arg name="simulation_controllers" default="" />
+  <xacro:arg name="initial_positions_file" default="" />
+  <xacro:arg name="cam_x" default="0.0" />
+  <xacro:arg name="cam_y" default="-0.06" />
+  <xacro:arg name="cam_z" default="-0.03" />
+  <xacro:arg name="cam_roll" default="0.35" />
+  <xacro:arg name="cam_pitch" default="0.0" />
+  <xacro:arg name="cam_yaw" default="0.0" />
+  <xacro:arg name="camera_width" default="640" />
+  <xacro:arg name="camera_height" default="360" />
+  <xacro:arg name="camera_hfov" default="1.2043" />
+  <xacro:arg name="camera_fps" default="15" />
+
+  <xacro:include filename="$(find kortex_description)/arms/gen3_lite/6dof/urdf/gen3_lite_macro.xacro" />
+  <xacro:include filename="$(find kortex_description)/grippers/gen3_lite_2f/urdf/gen3_lite_2f_macro.xacro" />
+  <xacro:property name="initial_positions_file" value="$(arg initial_positions_file)" />
+
+  <link name="world" />
+
+  <xacro:load_arm
+    parent="world"
+    dof="6"
+    vision="false"
+    prefix=""
+    robot_ip="0.0.0.0"
+    gripper_joint_name="right_finger_bottom_joint"
+    use_fake_hardware="false"
+    fake_sensor_commands="false"
+    sim_gazebo="true"
+    sim_isaac="false"
+    initial_positions="${xacro.load_yaml(initial_positions_file)}"
+    moveit_active="false">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </xacro:load_arm>
+  <xacro:load_gripper
+    parent="${last_arm_link}"
+    prefix=""
+    com_port="/dev/ttyUSB0"
+    use_fake_hardware="false"
+    fake_sensor_commands="false"
+    sim_gazebo="true"
+    sim_isaac="false"
+    moveit_active="false" />
+
+  <link name="scan_camera_mount" />
+  <joint name="scan_camera_mount_joint" type="fixed">
+    <parent link="end_effector_link" />
+    <child link="scan_camera_mount" />
+    <origin xyz="$(arg cam_x) $(arg cam_y) $(arg cam_z)" rpy="$(arg cam_roll) $(arg cam_pitch) $(arg cam_yaw)" />
+  </joint>
+  <link name="scan_camera_link">
+    <visual>
+      <origin xyz="-0.0125 0 0" rpy="0 0 0" />
+      <geometry><box size="0.025 0.09 0.025" /></geometry>
+      <material name="camera_grey"><color rgba="0.15 0.15 0.15 1" /></material>
+    </visual>
+    <inertial>
+      <mass value="0.07" />
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5" />
+    </inertial>
+  </link>
+  <joint name="scan_camera_joint" type="fixed">
+    <parent link="scan_camera_mount" />
+    <child link="scan_camera_link" />
+    <origin xyz="0 0 0" rpy="1.5707963 -1.5707963 0" />
+  </joint>
+  <link name="scan_camera_optical_frame" />
+  <joint name="scan_camera_optical_joint" type="fixed">
+    <parent link="scan_camera_link" />
+    <child link="scan_camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963" />
+  </joint>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg simulation_controllers)</parameters>
+      <controller_manager_name>controller_manager</controller_manager_name>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="scan_camera_link">
+    <sensor name="scan_camera" type="rgbd_camera">
+      <camera>
+        <horizontal_fov>$(arg camera_hfov)</horizontal_fov>
+        <image>
+          <width>$(arg camera_width)</width>
+          <height>$(arg camera_height)</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.05</near><far>5.0</far></clip>
+        <depth_camera><clip><near>0.15</near><far>3.0</far></clip></depth_camera>
+        <optical_frame_id>scan_camera_optical_frame</optical_frame_id>
+      </camera>
+      <gz_frame_id>scan_camera_optical_frame</gz_frame_id>
+      <always_on>1</always_on>
+      <update_rate>$(arg camera_fps)</update_rate>
+      <visualize>false</visualize>
+      <topic>scan_camera</topic>
+    </sensor>
+  </gazebo>
+</robot>

@@ -1,0 +1,36 @@
+name: P2_arc
+description: Horizontal arc around the workspace, ~45 deg elevation
+joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+ready_positions: [0.0, 0.35, 2.3, 0.0, 0.9, 0.0]
+dwell_s: 0.5
+camera_mount_xyz: [0.0, -0.06, -0.03]
+camera_mount_rpy: [0.35, 0.0, 0.0]
+waypoints:
+- positions: [-0.56947, -0.63289, 1.39319, -0.80514, -1.7477, -0.0298]
+  time_from_start: 5.963
+  camera_position: [0.3274, -0.1993, 0.2521]
+  camera_quat_xyzw: [-0.35012, 0.85497, 0.28318, 0.2574]
+- positions: [-0.56949, -0.32885, 1.88281, -0.61516, -1.3645, -0.0064]
+  time_from_start: 10.845
+  camera_position: [0.2544, -0.1543, 0.2521]
+  camera_quat_xyzw: [-0.20102, 0.90174, 0.21454, 0.31689]
+- positions: [-0.33897, -0.03257, 2.26657, -0.35881, -0.88915, 0.00563]
+  time_from_start: 15.225
+  camera_position: [0.2052, -0.084, 0.2521]
+  camera_quat_xyzw: [-0.10873, 0.91746, 0.10916, 0.36678]
+- positions: [0.23277, 0.06547, 2.34603, 0.17517, -0.16815, 0.17061]
+  time_from_start: 18.702
+  camera_position: [0.1879, -0.0, 0.2521]
+  camera_quat_xyzw: [0.08397, 0.92006, 0.03478, 0.3811]
+- positions: [0.68703, -0.22493, 2.0937, 0.37217, 0.42097, 0.14333]
+  time_from_start: 22.348
+  camera_position: [0.2052, 0.084, 0.2521]
+  camera_quat_xyzw: [0.06194, 0.9218, -0.12767, 0.36076]
+- positions: [0.70988, -0.53022, 1.63022, 0.62301, 0.78973, 0.14733]
+  time_from_start: 27.111
+  camera_position: [0.2544, 0.1543, 0.2521]
+  camera_quat_xyzw: [0.23506, 0.89348, -0.20238, 0.32479]
+- positions: [0.6259, -0.853, 1.0475, 0.78095, 1.17696, 0.11925]
+  time_from_start: 32.391
+  camera_position: [0.3274, 0.1993, 0.2521]
+  camera_quat_xyzw: [0.40478, 0.83049, -0.26591, 0.27521]
