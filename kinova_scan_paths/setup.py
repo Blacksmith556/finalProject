@@ -22,7 +22,7 @@ setup(
     install_requires=["setuptools"],
     zip_safe=True,
     maintainer="Kuo Yang",
-    maintainer_email="ky2343@nyu.edu",
+    maintainer_email="Blacksmith556@users.noreply.github.com",
     description="Wrist-camera scan path design and execution for the Kinova Gen3 Lite",
     license="MIT",
     entry_points={

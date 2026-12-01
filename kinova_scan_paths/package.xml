@@ -4,7 +4,7 @@
   <name>kinova_scan_paths</name>
   <version>0.1.0</version>
   <description>Wrist-camera scan path design and execution for the Kinova Gen3 Lite (ME 555 final project, Team 5)</description>
-  <maintainer email="ky2343@nyu.edu">Kuo Yang</maintainer>
+  <maintainer email="Blacksmith556@users.noreply.github.com">Kuo Yang</maintainer>
   <license>MIT</license>
 
   <exec_depend>rclpy</exec_depend>

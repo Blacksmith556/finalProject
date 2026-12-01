@@ -40,8 +40,33 @@ python3 tools/bag_snapshots.py ~/scan_data/P4_sweep     # -> views.png
 python3 tools/bag_to_tum.py ~/scan_data/P4_sweep        # -> tum/ (TUM RGB-D format)
 ```
 
-On the real robot (later): start `kortex_bringup gen3_lite.launch.py robot_ip:=...` and run
-`ros2 launch kinova_scan_paths scan_path.launch.py path:=P4_sweep speed:=0.5`.
+## Real robot
+
+Start the arm driver and the course camera package (D435i), then run a path with `robot:=real`:
+
+```bash
+ros2 launch kortex_bringup gen3_lite.launch.py robot_ip:=<ip>
+# start the D435i with the course camera package (publishes the camera topics and its TF)
+ros2 launch kinova_scan_paths scan_and_record.launch.py robot:=real path:=P4_sweep speed:=0.5 out_dir:=~/scan_data
+python3 tools/bag_snapshots.py ~/scan_data/P4_sweep
+python3 tools/bag_to_tum.py ~/scan_data/P4_sweep
+```
+
+With `robot:=real` it records `/camera/color/image_raw`, `/camera/aligned_depth_to_color/image_raw`
+(16UC1, mm) and `/camera/color/camera_info`, and does not use sim time.
+If the topics or frame have other names, add `rgb:=... depth:=... info:=... camera_frame:=...`.
+
+At the start it reads the camera mount from TF (`end_effector_link` -> `camera_color_optical_frame`),
+prints it, and uses it for the ground truth. If it is more than 2 cm or 10° from the design it prints a
+warning: put the printed xyz/rpy into `config/scan_setup.yaml`, run `python3 tools/design_paths.py` and rebuild,
+so the views point where they should. If that TF is missing, the run stops before the arm moves.
+
+Ground truth on the real robot is FK from the joint encoders plus this mount, so its accuracy is the
+accuracy of the mount calibration. The export tools find the camera topics by themselves and pair
+each color frame with the closest depth frame (within 20 ms, `--max-dt`).
+
+First run: `speed:=0.5`, hand on the e-stop, and check the arm stays above the table at every view.
+To only move the arm without recording: `ros2 launch kinova_scan_paths scan_path.launch.py path:=P4_sweep speed:=0.5`.
 
 ## Camera topics and frames (simulation)
 
@@ -81,7 +106,7 @@ config/scan_setup.yaml           table, cups, camera mount + FOV, speed
 config/paths/P*.yaml             joint waypoints for each path (generated)
 kinova_scan_paths/               kinematics, path generators, evaluation, ROS2 executor node
 launch/scan_sim.launch.py        Gazebo simulation
-launch/scan_and_record.launch.py run a path + record
+launch/scan_and_record.launch.py run a path + record (robot:=sim | real)
 launch/scan_path.launch.py       run a path only (real robot)
 sim/                             world, robot+camera xacro, controllers, textures
 tools/                           design_paths, bag_snapshots, bag_to_tum, fake_controller
@@ -94,7 +119,7 @@ results/                         path figures and metrics
 - All 5 paths run in Gazebo; at every view the camera is within 0.07 mm and 0.01° of the design.
 - Ground truth equals the simulated camera frame from TF while the arm is still (0.00 mm).
 - Data consistency: projecting the cups with the ground-truth pose lands on the right cup in 98% of frames (P4).
-- Not yet tested on the real arm or on Humble.
+- Real-robot mode tested with a fake arm and a fake D435i (topics, mm depth, TF mount lookup, export). Not yet tested on the real arm or on Humble.
 
 ## Notes
 

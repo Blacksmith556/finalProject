@@ -29,6 +29,11 @@ def rpy_to_matrix(r: float, p: float, y: float) -> np.ndarray:
     return rz @ ry @ rx
 
 
+def matrix_to_rpy(r: np.ndarray) -> list[float]:
+    p = np.arcsin(np.clip(-r[2, 0], -1.0, 1.0))
+    return [float(np.arctan2(r[2, 1], r[2, 2])), float(p), float(np.arctan2(r[1, 0], r[0, 0]))]
+
+
 def make_tf(xyz, rpy) -> np.ndarray:
     t = np.eye(4)
     t[:3, :3] = rpy_to_matrix(*rpy)

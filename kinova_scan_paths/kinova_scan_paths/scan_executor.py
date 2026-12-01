@@ -86,6 +86,7 @@ class ScanExecutor(Node):
         self.declare_parameter("ee_frame", "end_effector_link")
         self.declare_parameter("use_tf_check", True)
         self.declare_parameter("tf_camera_frame", "")
+        self.declare_parameter("mount_from_tf", False)
 
         self.path_file = resolve_path_file(self.get_parameter("path").value)
         with open(self.path_file) as f:
@@ -116,25 +117,56 @@ class ScanExecutor(Node):
             self.q_now = np.array([msg.position[idx[n]] for n in self.joint_names])
             self.q_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
 
+    def _lookup(self, parent, child):
+        tr = self.tf_buffer.lookup_transform(parent, child, rclpy.time.Time())
+        q = tr.transform.rotation
+        x, y, z, w = q.x, q.y, q.z, q.w
+        t = np.eye(4)
+        t[:3, :3] = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+        t[:3, 3] = [tr.transform.translation.x, tr.transform.translation.y, tr.transform.translation.z]
+        return t
+
     def _tf_cam_pos(self):
         if self.tf_buffer is None:
             return None
         cam_frame = self.get_parameter("tf_camera_frame").value
-        target = cam_frame or self.get_parameter("ee_frame").value
         try:
-            tr = self.tf_buffer.lookup_transform(self.get_parameter("base_frame").value, target,
-                                                 rclpy.time.Time())
+            t = self._lookup(self.get_parameter("base_frame").value,
+                             cam_frame or self.get_parameter("ee_frame").value)
         except Exception:
             return None
-        q = tr.transform.rotation
-        x, y, z, w = q.x, q.y, q.z, q.w
-        r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
-                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
-                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
-        t_ee = np.eye(4)
-        t_ee[:3, :3] = r
-        t_ee[:3, 3] = [tr.transform.translation.x, tr.transform.translation.y, tr.transform.translation.z]
-        return t_ee[:3, 3] if cam_frame else (t_ee @ self.t_ee_cam)[:3, 3]
+        return t[:3, 3] if cam_frame else (t @ self.t_ee_cam)[:3, 3]
+
+    def _mount_from_tf(self) -> bool:
+        log = self.get_logger()
+        ee = self.get_parameter("ee_frame").value
+        cam = self.get_parameter("tf_camera_frame").value
+        if self.tf_buffer is None or not cam:
+            log.error("mount_from_tf needs tf2_ros and tf_camera_frame")
+            return False
+        t_tf, t0 = None, time.time()
+        while t_tf is None and time.time() - t0 < 10.0:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            try:
+                t_tf = self._lookup(ee, cam)
+            except Exception:
+                pass
+        if t_tf is None:
+            log.error(f"no TF from {ee} to {cam} - is the camera mount transform published?")
+            return False
+        d_pos = np.linalg.norm(t_tf[:3, 3] - self.t_ee_cam[:3, 3]) * 100
+        d_rot = np.degrees(np.arccos(np.clip((np.trace(self.t_ee_cam[:3, :3].T @ t_tf[:3, :3]) - 1) / 2, -1, 1)))
+        xyz = np.round(t_tf[:3, 3], 4).tolist()
+        rpy = np.round(kin.matrix_to_rpy(t_tf[:3, :3]), 4).tolist()
+        log.info(f"camera mount from TF: xyz {xyz} rpy {rpy} "
+                 f"({d_pos:.1f} cm, {d_rot:.1f} deg from the path design)")
+        if d_pos > 2.0 or d_rot > 10.0:
+            log.warn("real mount is far from the design; views will be off. Put these values in "
+                     "config/scan_setup.yaml and run tools/design_paths.py")
+        self.t_ee_cam = t_tf
+        return True
 
     def _log_tick(self):
         if not self.logging or self.q_now is None:
@@ -155,6 +187,8 @@ class ScanExecutor(Node):
             rclpy.spin_once(self, timeout_sec=0.1)
         if self.q_now is None:
             log.error("no /joint_states received")
+            return False
+        if self.get_parameter("mount_from_tf").value and not self._mount_from_tf():
             return False
 
         pts, captures = build_trajectory(
