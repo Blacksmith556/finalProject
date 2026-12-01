@@ -5,19 +5,65 @@ import os
 import shutil
 
 import numpy as np
-import rosbag2_py
 from PIL import Image
-from rclpy.serialization import deserialize_message
-from sensor_msgs.msg import CameraInfo
-from sensor_msgs.msg import Image as ImageMsg
+from scipy.spatial.transform import Rotation, Slerp
+
+
+def write_index(out, rgb, depth, gt_file):
+    rgb_k = sorted(rgb, key=float)
+    depth_k = sorted(depth, key=float)
+    with open(os.path.join(out, "rgb.txt"), "w") as f:
+        f.write("# timestamp filename\n")
+        f.writelines(f"{k} rgb/{k}.jpg\n" for k in rgb_k)
+    with open(os.path.join(out, "depth.txt"), "w") as f:
+        f.write("# timestamp filename\n")
+        f.writelines(f"{k} depth/{k}.png\n" for k in depth_k)
+    both = sorted(set(rgb) & set(depth), key=float)
+    with open(os.path.join(out, "associations.txt"), "w") as f:
+        f.writelines(f"{k} rgb/{k}.jpg {k} depth/{k}.png\n" for k in both)
+
+    gt = np.loadtxt(gt_file)
+    gt = gt[np.argsort(gt[:, 0], kind="stable")]
+    gt = gt[np.unique(gt[:, 0], return_index=True)[1]]
+    with open(os.path.join(out, "groundtruth.txt"), "w") as f:
+        f.write("# camera optical frame in base_link: timestamp tx ty tz qx qy qz qw\n")
+        np.savetxt(f, gt, fmt="%.6f")
+    ts = np.array([float(k) for k in both])
+    ts = ts[(ts >= gt[0, 0]) & (ts <= gt[-1, 0])]
+    pos = np.stack([np.interp(ts, gt[:, 0], gt[:, i]) for i in (1, 2, 3)], 1)
+    quat = Slerp(gt[:, 0], Rotation.from_quat(gt[:, 4:8]))(ts).as_quat()
+    with open(os.path.join(out, "groundtruth_frames.txt"), "w") as f:
+        f.write("# ground truth interpolated to each frame time: timestamp tx ty tz qx qy qz qw\n")
+        for t, p, q in zip(ts, pos, quat):
+            f.write(f"{t:.6f} {p[0]:.6f} {p[1]:.6f} {p[2]:.6f} {q[0]:.6f} {q[1]:.6f} {q[2]:.6f} {q[3]:.6f}\n")
+    return len(both)
+
+
+def reindex(scan):
+    out = os.path.join(scan, "tum")
+    rgb = {f[:-4]: 0 for f in os.listdir(os.path.join(out, "rgb"))}
+    depth = {f[:-4]: 0 for f in os.listdir(os.path.join(out, "depth"))}
+    gt_file = sorted(glob.glob(os.path.join(scan, "*_camera_gt.tum")))[-1]
+    n = write_index(out, rgb, depth, gt_file)
+    print(f"reindexed {n} pairs in {out}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scan_dir")
-    ap.add_argument("--rate", type=float, default=5.0, help="frames per second to keep (0 = all)")
+    ap.add_argument("--rate", type=float, default=0.0, help="frames per second to keep (0 = all)")
+    ap.add_argument("--reindex", action="store_true", help="rebuild the lists from an existing tum folder")
     a = ap.parse_args()
     scan = os.path.expanduser(a.scan_dir)
+    if a.reindex:
+        reindex(scan)
+        return
+
+    import rosbag2_py
+    from rclpy.serialization import deserialize_message
+    from sensor_msgs.msg import CameraInfo
+    from sensor_msgs.msg import Image as ImageMsg
+
     out = os.path.join(scan, "tum")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(out, "rgb"))
@@ -58,19 +104,7 @@ def main():
             Image.fromarray(d16).save(os.path.join(out, "depth", name + ".png"))
             depth[name] = t
 
-    with open(os.path.join(out, "rgb.txt"), "w") as f:
-        f.write("# timestamp filename\n")
-        f.writelines(f"{k} rgb/{k}.jpg\n" for k in sorted(rgb))
-    with open(os.path.join(out, "depth.txt"), "w") as f:
-        f.write("# timestamp filename\n")
-        f.writelines(f"{k} depth/{k}.png\n" for k in sorted(depth))
-    both = sorted(set(rgb) & set(depth))
-    with open(os.path.join(out, "associations.txt"), "w") as f:
-        f.writelines(f"{k} rgb/{k}.jpg {k} depth/{k}.png\n" for k in both)
-
-    with open(gt_file) as src, open(os.path.join(out, "groundtruth.txt"), "w") as f:
-        f.write("# camera optical frame in base_link: timestamp tx ty tz qx qy qz qw\n")
-        f.write(src.read())
+    n_pairs = write_index(out, rgb, depth, gt_file)
 
     if info is not None:
         k = info.k
@@ -79,7 +113,7 @@ def main():
                     f"width: {info.width}\nheight: {info.height}\n"
                     f"fx: {k[0]:.4f}\nfy: {k[4]:.4f}\ncx: {k[2]:.4f}\ncy: {k[5]:.4f}\n"
                     f"depth_factor: 5000.0\n")
-    print(f"wrote {len(rgb)} rgb, {len(depth)} depth, {len(both)} pairs to {out}")
+    print(f"wrote {len(rgb)} rgb, {len(depth)} depth, {n_pairs} pairs to {out}")
 
 
 if __name__ == "__main__":
