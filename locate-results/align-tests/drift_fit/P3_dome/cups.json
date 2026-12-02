@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P3_dome/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P3_dome_drift_fit.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      -0.00042,
+      -0.01019,
+      0.99995
+    ],
+    "offset": 0.00184
+  },
+  "frames": 731,
+  "frames_all_three": 214,
+  "cups": {
+    "red": {
+      "position": [
+        0.3279,
+        -0.0987,
+        -0.0027
+      ],
+      "std": [
+        0.0027,
+        0.0018,
+        0.0
+      ],
+      "frames_used": 588,
+      "frames_rejected": 0,
+      "height_est": 0.1011,
+      "error_xy_mm": 2.5,
+      "error_3d_mm": 3.7
+    },
+    "green": {
+      "position": [
+        0.4493,
+        0.0803,
+        -0.0008
+      ],
+      "std": [
+        0.0025,
+        0.0016,
+        0.0
+      ],
+      "frames_used": 559,
+      "frames_rejected": 0,
+      "height_est": 0.1006,
+      "error_xy_mm": 0.8,
+      "error_3d_mm": 1.1
+    },
+    "blue": {
+      "position": [
+        0.498,
+        -0.1201,
+        -0.0029
+      ],
+      "std": [
+        0.0029,
+        0.002,
+        0.0
+      ],
+      "frames_used": 252,
+      "frames_rejected": 0,
+      "height_est": 0.0994,
+      "error_xy_mm": 2.0,
+      "error_3d_mm": 3.5
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P1_raster/tum",
+  "poses": "/repo/scan_data/P1_raster/tum/groundtruth.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      0.00024,
+      0.00035,
+      1.0
+    ],
+    "offset": -0.00021
+  },
+  "frames": 615,
+  "frames_all_three": 218,
+  "cups": {
+    "red": {
+      "position": [
+        0.3297,
+        -0.0999,
+        0.0002
+      ],
+      "std": [
+        0.0002,
+        0.0004,
+        0.0
+      ],
+      "frames_used": 402,
+      "frames_rejected": 0,
+      "height_est": 0.1,
+      "error_xy_mm": 0.3,
+      "error_3d_mm": 0.4
+    },
+    "green": {
+      "position": [
+        0.4498,
+        0.0803,
+        0.0001
+      ],
+      "std": [
+        0.0004,
+        0.0005,
+        0.0
+      ],
+      "frames_used": 410,
+      "frames_rejected": 0,
+      "height_est": 0.1001,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.4
+    },
+    "blue": {
+      "position": [
+        0.4998,
+        -0.1197,
+        0.0001
+      ],
+      "std": [
+        0.0003,
+        0.0002,
+        0.0
+      ],
+      "frames_used": 284,
+      "frames_rejected": 0,
+      "height_est": 0.1,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.4
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

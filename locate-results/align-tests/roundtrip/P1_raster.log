@@ -1,0 +1,6 @@
+table plane: normal [0. 0. 1.], offset -0.0002 m, 74% of sampled points  (with base_link poses expect normal ~[0 0 1], offset ~0)
+615 frames, 615 with a pose, 218 with all three cups found
+  red  : [0.3297 -0.0999 0.0002] m  std [0.2 0.4 0.0] mm  frames 402 (+0 rejected)  error xy 0.3 mm
+  green: [0.4498 0.0803 0.0001] m  std [0.4 0.5 0.0] mm  frames 410 (+0 rejected)  error xy 0.4 mm
+  blue : [0.4998 -0.1197 0.0001] m  std [0.3 0.2 0.0] mm  frames 284 (+0 rejected)  error xy 0.4 mm
+wrote locate-results/align-tests/roundtrip/P1_raster/cups.json, detections.csv, topdown.png, debug/

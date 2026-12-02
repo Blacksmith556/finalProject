@@ -1,0 +1,6 @@
+warning: 100% of the time is in pose gaps > 0.1 s (max 1.03 s); locate_cups.py skips frames in gaps > --max-pose-gap (0.1 s). For RTAB-Map export a pose per frame (Rtabmap/DetectionRate 0, RGBD/LinearUpdate 0, RGBD/AngularUpdate 0).
+anchored at t=3179.290 s
+T_base_map: xyz [0.1101, -0.106, 0.3628]  rpy [-1.8916, 1.1916, -3.1416] rad
+41 poses (41 inside the reference), spacing median 1.002 s, max 1.034 s
+vs reference: position RMSE 0.0 mm, max 0.0 mm; rotation mean 0.00 deg, max 0.00 deg
+wrote locate-results/align-tests/traj/P1_raster_1hz_aligned.txt

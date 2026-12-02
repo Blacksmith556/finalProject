@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P2_arc/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P2_arc_drift_anchor.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      -0.01195,
+      -0.00534,
+      0.99991
+    ],
+    "offset": 0.01001
+  },
+  "frames": 622,
+  "frames_all_three": 133,
+  "cups": {
+    "red": {
+      "position": [
+        0.3262,
+        -0.1032,
+        -0.0067
+      ],
+      "std": [
+        0.0023,
+        0.0017,
+        0.0
+      ],
+      "frames_used": 478,
+      "frames_rejected": 0,
+      "height_est": 0.1006,
+      "error_xy_mm": 5.0,
+      "error_3d_mm": 8.3
+    },
+    "green": {
+      "position": [
+        0.4463,
+        0.0766,
+        -0.0043
+      ],
+      "std": [
+        0.0021,
+        0.0016,
+        0.0
+      ],
+      "frames_used": 452,
+      "frames_rejected": 0,
+      "height_est": 0.1,
+      "error_xy_mm": 5.0,
+      "error_3d_mm": 6.6
+    },
+    "blue": {
+      "position": [
+        0.4964,
+        -0.1233,
+        -0.0047
+      ],
+      "std": [
+        0.0022,
+        0.0017,
+        0.0
+      ],
+      "frames_used": 172,
+      "frames_rejected": 0,
+      "height_est": 0.1008,
+      "error_xy_mm": 4.9,
+      "error_3d_mm": 6.8
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

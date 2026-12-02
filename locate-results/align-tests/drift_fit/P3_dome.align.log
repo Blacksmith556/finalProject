@@ -1,0 +1,5 @@
+rigid fit to 1464 reference poses (evaluation only: uses the whole reference)
+T_base_map: xyz [0.1175, -0.1017, 0.3706]  rpy [-1.9039, 1.1769, 3.1233] rad
+1464 poses (1464 inside the reference), spacing median 0.034 s, max 0.048 s
+vs reference: position RMSE 5.9 mm, max 11.6 mm; rotation mean 0.77 deg, max 0.97 deg
+wrote locate-results/align-tests/traj/P3_dome_drift_fit.txt

@@ -1,0 +1,6 @@
+table plane: normal [-0.043  0.007  0.999], offset 0.0095 m, 65% of sampled points  (with base_link poses expect normal ~[0 0 1], offset ~0)
+492 frames, 490 with a pose, 60 with all three cups found
+  red  : [0.3425 -0.1031 0.0059] m  std [2.1 1.2 0.1] mm  frames 273 (+0 rejected)  error xy 12.9 mm
+  green: [0.4610 0.0794 0.0098] m  std [2.1 1.1 0.1] mm  frames 305 (+0 rejected)  error xy 11.0 mm
+  blue : [0.5150 -0.1194 0.0134] m  std [1.8 1.0 0.1] mm  frames 181 (+0 rejected)  error xy 15.0 mm
+wrote locate-results/align-tests/drift_fit/P4_sweep/cups.json, detections.csv, topdown.png, debug/

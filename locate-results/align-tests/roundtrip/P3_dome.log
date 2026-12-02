@@ -1,0 +1,6 @@
+table plane: normal [-0.001  0.001  1.   ], offset 0.0000 m, 62% of sampled points  (with base_link poses expect normal ~[0 0 1], offset ~0)
+731 frames, 731 with a pose, 214 with all three cups found
+  red  : [0.3300 -0.1003 0.0003] m  std [0.5 0.3 0.0] mm  frames 588 (+0 rejected)  error xy 0.3 mm
+  green: [0.4501 0.0798 0.0003] m  std [0.4 0.3 0.0] mm  frames 559 (+0 rejected)  error xy 0.2 mm
+  blue : [0.5000 -0.1204 0.0004] m  std [0.3 0.2 0.0] mm  frames 252 (+0 rejected)  error xy 0.4 mm
+wrote locate-results/align-tests/roundtrip/P3_dome/cups.json, detections.csv, topdown.png, debug/

@@ -1,0 +1,5 @@
+anchored at t=3179.290 s
+T_base_map: xyz [0.1101, -0.106, 0.3628]  rpy [-1.8916, 1.1916, -3.1416] rad
+1230 poses (1230 inside the reference), spacing median 0.034 s, max 0.094 s
+vs reference: position RMSE 12.0 mm, max 22.9 mm; rotation mean 0.50 deg, max 1.00 deg
+wrote locate-results/align-tests/traj/P1_raster_drift_anchor.txt

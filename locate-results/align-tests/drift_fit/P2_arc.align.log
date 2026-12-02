@@ -1,0 +1,5 @@
+rigid fit to 1243 reference poses (evaluation only: uses the whole reference)
+T_base_map: xyz [0.1164, -0.1015, 0.3694]  rpy [-1.9341, 1.1779, 3.0853] rad
+1243 poses (1243 inside the reference), spacing median 0.034 s, max 0.130 s
+vs reference: position RMSE 4.9 mm, max 12.8 mm; rotation mean 1.55 deg, max 1.65 deg
+wrote locate-results/align-tests/traj/P2_arc_drift_fit.txt

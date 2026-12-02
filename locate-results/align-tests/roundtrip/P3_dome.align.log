@@ -1,0 +1,5 @@
+anchored at t=3324.968 s
+T_base_map: xyz [0.1101, -0.106, 0.3628]  rpy [-1.8916, 1.1916, -3.1416] rad
+1464 poses (1464 inside the reference), spacing median 0.034 s, max 0.048 s
+vs reference: position RMSE 0.0 mm, max 0.0 mm; rotation mean 0.00 deg, max 0.00 deg
+wrote locate-results/align-tests/traj/P3_dome_aligned.txt

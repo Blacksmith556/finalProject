@@ -1,0 +1,1 @@
+no frames with both depth and a pose: check --poses and the time ranges (frames 3179.334..3220.268 s, poses 3179.290..3219.732 s, pose spacing median 1.002 s vs --max-pose-gap 0.1 s; SLAM keyframes only?)

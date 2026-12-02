@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P2_arc/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P2_arc_aligned.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      -0.00078,
+      0.00068,
+      1.0
+    ],
+    "offset": -6e-05
+  },
+  "frames": 622,
+  "frames_all_three": 136,
+  "cups": {
+    "red": {
+      "position": [
+        0.3302,
+        -0.1003,
+        0.0004
+      ],
+      "std": [
+        0.0003,
+        0.0003,
+        0.0
+      ],
+      "frames_used": 478,
+      "frames_rejected": 0,
+      "height_est": 0.0999,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.5
+    },
+    "green": {
+      "position": [
+        0.4503,
+        0.0797,
+        0.0004
+      ],
+      "std": [
+        0.0002,
+        0.0001,
+        0.0
+      ],
+      "frames_used": 451,
+      "frames_rejected": 0,
+      "height_est": 0.0999,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.6
+    },
+    "blue": {
+      "position": [
+        0.5002,
+        -0.1204,
+        0.0005
+      ],
+      "std": [
+        0.0002,
+        0.0002,
+        0.0
+      ],
+      "frames_used": 175,
+      "frames_rejected": 0,
+      "height_est": 0.0998,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.7
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

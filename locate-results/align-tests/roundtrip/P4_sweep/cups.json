@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P4_sweep/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P4_sweep_aligned.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      2e-05,
+      0.00068,
+      1.0
+    ],
+    "offset": -0.00017
+  },
+  "frames": 492,
+  "frames_all_three": 62,
+  "cups": {
+    "red": {
+      "position": [
+        0.3299,
+        -0.0999,
+        0.0002
+      ],
+      "std": [
+        0.0005,
+        0.0006,
+        0.0
+      ],
+      "frames_used": 273,
+      "frames_rejected": 0,
+      "height_est": 0.0999,
+      "error_xy_mm": 0.1,
+      "error_3d_mm": 0.2
+    },
+    "green": {
+      "position": [
+        0.4499,
+        0.0799,
+        0.0001
+      ],
+      "std": [
+        0.0002,
+        0.0006,
+        0.0
+      ],
+      "frames_used": 311,
+      "frames_rejected": 0,
+      "height_est": 0.0999,
+      "error_xy_mm": 0.1,
+      "error_3d_mm": 0.2
+    },
+    "blue": {
+      "position": [
+        0.4999,
+        -0.1204,
+        0.0002
+      ],
+      "std": [
+        0.0002,
+        0.0005,
+        0.0
+      ],
+      "frames_used": 179,
+      "frames_rejected": 0,
+      "height_est": 0.1,
+      "error_xy_mm": 0.4,
+      "error_3d_mm": 0.5
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

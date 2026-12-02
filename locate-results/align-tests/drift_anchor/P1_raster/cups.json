@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P1_raster/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P1_raster_drift_anchor.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      -0.00125,
+      0.0006,
+      1.0
+    ],
+    "offset": 0.00529
+  },
+  "frames": 615,
+  "frames_all_three": 217,
+  "cups": {
+    "red": {
+      "position": [
+        0.3255,
+        -0.1029,
+        -0.0048
+      ],
+      "std": [
+        0.002,
+        0.0013,
+        0.0
+      ],
+      "frames_used": 401,
+      "frames_rejected": 0,
+      "height_est": 0.0995,
+      "error_xy_mm": 5.4,
+      "error_3d_mm": 7.2
+    },
+    "green": {
+      "position": [
+        0.4448,
+        0.0765,
+        -0.0048
+      ],
+      "std": [
+        0.002,
+        0.0013,
+        0.0
+      ],
+      "frames_used": 410,
+      "frames_rejected": 0,
+      "height_est": 0.0996,
+      "error_xy_mm": 6.3,
+      "error_3d_mm": 7.9
+    },
+    "blue": {
+      "position": [
+        0.4944,
+        -0.1238,
+        -0.0046
+      ],
+      "std": [
+        0.0016,
+        0.0011,
+        0.0
+      ],
+      "frames_used": 284,
+      "frames_rejected": 0,
+      "height_est": 0.0997,
+      "error_xy_mm": 6.8,
+      "error_3d_mm": 8.2
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}

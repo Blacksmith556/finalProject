@@ -1,0 +1,5 @@
+anchored at t=3255.202 s
+T_base_map: xyz [0.1101, -0.106, 0.3628]  rpy [-1.8916, 1.1916, -3.1416] rad
+1243 poses (1243 inside the reference), spacing median 0.034 s, max 0.130 s
+vs reference: position RMSE 11.5 mm, max 22.9 mm; rotation mean 0.50 deg, max 1.00 deg
+wrote locate-results/align-tests/traj/P2_arc_drift_anchor.txt

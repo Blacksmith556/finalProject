@@ -1,0 +1,6 @@
+table plane: normal [-0.     1.    -0.004], offset 0.5513 m, 7% of sampled points  (with base_link poses expect normal ~[0 0 1], offset ~0)
+615 frames, 615 with a pose, 0 with all three cups found
+  red  : not found
+  green: not found
+  blue : not found
+wrote locate-results/align-tests/wrong_frame/P1_raster/cups.json, detections.csv, topdown.png, debug/

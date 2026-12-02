@@ -1,0 +1,5 @@
+rigid fit to 1230 reference poses (evaluation only: uses the whole reference)
+T_base_map: xyz [0.1179, -0.1024, 0.3685]  rpy [-1.8855, 1.1915, -3.1334] rad
+1230 poses (1230 inside the reference), spacing median 0.034 s, max 0.094 s
+vs reference: position RMSE 6.1 mm, max 12.8 mm; rotation mean 0.51 deg, max 0.96 deg
+wrote locate-results/align-tests/traj/P1_raster_drift_fit.txt

@@ -1,0 +1,7 @@
+warning: 185 of 615 frames have no pose and were skipped. Frames span 3179.334..3220.268 s, poses 3179.290..3220.332 s, pose spacing median 0.034 s, max 12.364 s (--max-pose-gap 0.1 s). Check the pose stamps and that SLAM gives a pose for every frame, not only keyframes.
+table plane: normal [0.    0.001 1.   ], offset -0.0003 m, 69% of sampled points  (with base_link poses expect normal ~[0 0 1], offset ~0)
+615 frames, 430 with a pose, 62 with all three cups found
+  red  : [0.3295 -0.1002 0.0002] m  std [0.2 0.3 0.0] mm  frames 217 (+0 rejected)  error xy 0.5 mm
+  green: [0.4497 0.0802 0.0001] m  std [0.4 0.6 0.0] mm  frames 254 (+0 rejected)  error xy 0.4 mm
+  blue : [0.4997 -0.1197 0.0002] m  std [0.2 0.3 0.0] mm  frames 99 (+0 rejected)  error xy 0.4 mm
+wrote locate-results/align-tests/tracking_lost/P1_raster/cups.json, detections.csv, topdown.png, debug/

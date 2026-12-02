@@ -1,0 +1,5 @@
+rigid fit to 783 reference poses (evaluation only: uses the whole reference)
+T_base_map: xyz [0.1175, -0.1018, 0.3701]  rpy [-1.8788, 1.1917, -3.133] rad
+783 poses (783 inside the reference), spacing median 0.034 s, max 0.130 s
+vs reference: position RMSE 6.5 mm, max 11.7 mm; rotation mean 0.59 deg, max 1.00 deg
+wrote locate-results/align-tests/traj/P5_pan_drift_fit.txt

@@ -1,0 +1,86 @@
+{
+  "tum": "/repo/scan_data/P1_raster/tum",
+  "poses": "/repo/locate-results/align-tests/traj/P1_raster_1hz_aligned.txt",
+  "frame": "pose frame (base_link for ground truth)",
+  "position_is": "cup axis on the table plane",
+  "table_plane": {
+    "normal": [
+      0.00126,
+      0.00064,
+      1.0
+    ],
+    "offset": -0.00061
+  },
+  "frames": 615,
+  "frames_all_three": 217,
+  "cups": {
+    "red": {
+      "position": [
+        0.3289,
+        -0.1006,
+        0.0003
+      ],
+      "std": [
+        0.0018,
+        0.0035,
+        0.0
+      ],
+      "frames_used": 403,
+      "frames_rejected": 0,
+      "height_est": 0.0999,
+      "error_xy_mm": 1.3,
+      "error_3d_mm": 1.3
+    },
+    "green": {
+      "position": [
+        0.449,
+        0.0797,
+        -0.0
+      ],
+      "std": [
+        0.0024,
+        0.0042,
+        0.0
+      ],
+      "frames_used": 409,
+      "frames_rejected": 0,
+      "height_est": 0.1001,
+      "error_xy_mm": 1.0,
+      "error_3d_mm": 1.0
+    },
+    "blue": {
+      "position": [
+        0.4992,
+        -0.1193,
+        0.0001
+      ],
+      "std": [
+        0.0016,
+        0.0029,
+        0.0
+      ],
+      "frames_used": 284,
+      "frames_rejected": 0,
+      "height_est": 0.1001,
+      "error_xy_mm": 1.1,
+      "error_3d_mm": 1.1
+    }
+  },
+  "truth": {
+    "red": [
+      0.33,
+      -0.1,
+      0.0
+    ],
+    "green": [
+      0.45,
+      0.08,
+      0.0
+    ],
+    "blue": [
+      0.5,
+      -0.12,
+      0.0
+    ]
+  }
+}
