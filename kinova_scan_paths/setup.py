@@ -29,6 +29,7 @@ setup(
         "console_scripts": [
             "scan_executor = kinova_scan_paths.scan_executor:main",
             "grasp_executor = kinova_scan_paths.grasp_executor:main",
+            "grasp_from_cups = kinova_scan_paths.grasp_from_cups:main",
         ],
     },
 )

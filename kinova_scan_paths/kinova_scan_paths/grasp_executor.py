@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import select
 import subprocess
 import time
 
@@ -45,6 +46,9 @@ class GraspExecutor(Node):
         self.declare_parameter("lift_z", 0.0)
         self.declare_parameter("move_time", 5.0)
         self.declare_parameter("hold_time", 2.0)
+        self.declare_parameter("attach_settle_time", 1.0)
+        self.declare_parameter("release_settle_time", 1.0)
+        self.declare_parameter("return_to_start", True)
 
         self.q_now: np.ndarray | None = None
         self.create_subscription(JointState, "/joint_states", self._on_joints, 20)
@@ -160,23 +164,108 @@ class GraspExecutor(Node):
 
         return True
 
-    def _joint_topic(self, command: str) -> bool:
-        cup = str(self.get_parameter("cup").value)
+    def _joint_topic(self, command: str, verify: bool = True) -> bool:
+        cup = str(self.get_parameter("cup").value).lower()
         topic = f"/grasp/cup_{cup}/{command}"
+        expected_state = "attached" if command == "attach" else "detached"
+
+        listener = None
+        if verify:
+            state_topic = f"/grasp/cup_{cup}/state"
+            try:
+                listener = subprocess.Popen(
+                    ["gz", "topic", "-e", "-t", state_topic],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    bufsize=1,
+                )
+                time.sleep(0.5)
+            except OSError as exc:
+                self.get_logger().error(
+                    f"failed to monitor {state_topic}: {exc}"
+                )
+                return False
+
         try:
-            completed = subprocess.run(
-                ["gz", "topic", "-t", topic, "-m", "gz.msgs.Empty", "-p", ""],
-                check=False,
-                timeout=5.0,
+            for attempt in range(1, 9):
+                try:
+                    completed = subprocess.run(
+                        [
+                            "gz",
+                            "topic",
+                            "-t",
+                            topic,
+                            "-m",
+                            "gz.msgs.Empty",
+                            "-p",
+                            "",
+                        ],
+                        check=False,
+                        timeout=5.0,
+                    )
+                except subprocess.TimeoutExpired:
+                    self.get_logger().warning(
+                        f"publishing {topic} timed out on attempt "
+                        f"{attempt}; retrying"
+                    )
+                    continue
+                except OSError as exc:
+                    self.get_logger().error(
+                        f"failed to publish {topic}: {exc}"
+                    )
+                    return False
+
+                if completed.returncode != 0:
+                    self.get_logger().warning(
+                        f"publishing {topic} returned "
+                        f"{completed.returncode}; retrying"
+                    )
+                    continue
+
+                if not verify:
+                    self.get_logger().info(
+                        f"published cup {command} request"
+                    )
+                    return True
+
+                deadline = time.monotonic() + 2.0
+                while time.monotonic() < deadline:
+                    remaining = deadline - time.monotonic()
+                    ready, _, _ = select.select(
+                        [listener.stdout], [], [], remaining
+                    )
+                    if not ready:
+                        break
+
+                    line = listener.stdout.readline()
+                    if not line:
+                        break
+
+                    if expected_state in line:
+                        self.get_logger().info(
+                            f"cup confirmed {expected_state} "
+                            f"on attempt {attempt}"
+                        )
+                        return True
+
+                self.get_logger().warning(
+                    f"no '{expected_state}' state after "
+                    f"{command} attempt {attempt}; retrying"
+                )
+
+            self.get_logger().error(
+                f"cup did not confirm '{expected_state}' after 8 attempts"
             )
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            self.get_logger().error(f"failed to publish {topic}: {exc}")
             return False
-        if completed.returncode != 0:
-            self.get_logger().error(f"publishing {topic} returned {completed.returncode}")
-            return False
-        self.get_logger().info(f"cup {command}ed")
-        return True
+        finally:
+            if listener is not None:
+                listener.terminate()
+                try:
+                    listener.wait(timeout=1.0)
+                except subprocess.TimeoutExpired:
+                    listener.kill()
+                    listener.wait()
 
     def _solve(self, label: str, xyz: np.ndarray, seed: np.ndarray) -> np.ndarray:
         q, position_error, angle_error = kin.ik_look_at(
@@ -200,6 +289,11 @@ class GraspExecutor(Node):
         if not self._wait_until_ready():
             return False
 
+        # Save the safe pose present when this grasp cycle starts. Returning
+        # here prevents direct cup-to-cup joint interpolation from sweeping
+        # through another cup.
+        q_start = self.q_now.copy()
+
         cup = str(self.get_parameter("cup").value).lower()
         known_targets = {
             "red": (0.33, -0.10, 0.23),
@@ -219,10 +313,25 @@ class GraspExecutor(Node):
             if lift_z == 0.0:
                 lift_z = default_lift_z
         elif lift_z == 0.0:
-            lift_z = 0.23
+            # Detected x/y coordinates still use the known safe lift height
+            # for each cup. Blue needs a lower lift to remain inside the
+            # arm's accurate IK workspace.
+            if cup in known_targets:
+                lift_z = known_targets[cup][2]
+            else:
+                lift_z = 0.23
         grasp_z = float(self.get_parameter("grasp_z").value)
         move_time = float(self.get_parameter("move_time").value)
         hold_time = float(self.get_parameter("hold_time").value)
+        attach_settle_time = float(
+            self.get_parameter("attach_settle_time").value
+        )
+        release_settle_time = float(
+            self.get_parameter("release_settle_time").value
+        )
+        return_to_start = bool(
+            self.get_parameter("return_to_start").value
+        )
 
         self.get_logger().info(
             f"target cup={cup}, x={x:.3f}, y={y:.3f}, "
@@ -243,7 +352,7 @@ class GraspExecutor(Node):
 
         try:
             if use_sim_attach:
-                if not self._joint_topic("detach"):
+                if not self._joint_topic("detach", verify=False):
                     return False
             else:
                 if not self._gripper("open", gripper_open):
@@ -262,6 +371,11 @@ class GraspExecutor(Node):
                     return False
             holding = True
 
+            self.get_logger().info(
+                f"waiting {attach_settle_time:.1f} s for the cup attachment to settle"
+            )
+            time.sleep(attach_settle_time)
+
             if not self._move("lift", q_pre, move_time):
                 return False
             self.get_logger().info(f"holding the cup for {hold_time:.1f} s")
@@ -277,12 +391,21 @@ class GraspExecutor(Node):
                     return False
             holding = False
 
+            self.get_logger().info(
+                f"waiting {release_settle_time:.1f} s for the released cup to settle"
+            )
+            time.sleep(release_settle_time)
+
             if not self._move("retreat", q_pre, move_time):
                 return False
+
+            if return_to_start:
+                if not self._move("safe start", q_start, move_time):
+                    return False
         finally:
             if holding:
                 if use_sim_attach:
-                    self._joint_topic("detach")
+                    self._joint_topic("detach", verify=False)
                 else:
                     self._gripper("open", gripper_open)
 
