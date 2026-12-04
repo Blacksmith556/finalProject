@@ -28,6 +28,7 @@ setup(
     entry_points={
         "console_scripts": [
             "scan_executor = kinova_scan_paths.scan_executor:main",
+            "grasp_executor = kinova_scan_paths.grasp_executor:main",
         ],
     },
 )

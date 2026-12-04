@@ -25,7 +25,7 @@
     vision="false"
     prefix=""
     robot_ip="0.0.0.0"
-    gripper_joint_name="right_finger_bottom_joint"
+    gripper_joint_name=""
     use_fake_hardware="false"
     fake_sensor_commands="false"
     sim_gazebo="true"
@@ -77,6 +77,36 @@
     <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
       <parameters>$(arg simulation_controllers)</parameters>
       <controller_manager_name>controller_manager</controller_manager_name>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>end_effector_link</parent_link>
+      <child_model>cup_red</child_model>
+      <child_link>link</child_link>
+      <initial_attach>false</initial_attach>
+      <detach_topic>/grasp/cup_red/detach</detach_topic>
+      <attach_topic>/grasp/cup_red/attach</attach_topic>
+      <output_topic>/grasp/cup_red/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>end_effector_link</parent_link>
+      <child_model>cup_green</child_model>
+      <child_link>link</child_link>
+      <initial_attach>false</initial_attach>
+      <detach_topic>/grasp/cup_green/detach</detach_topic>
+      <attach_topic>/grasp/cup_green/attach</attach_topic>
+      <output_topic>/grasp/cup_green/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>end_effector_link</parent_link>
+      <child_model>cup_blue</child_model>
+      <child_link>link</child_link>
+      <initial_attach>false</initial_attach>
+      <detach_topic>/grasp/cup_blue/detach</detach_topic>
+      <attach_topic>/grasp/cup_blue/attach</attach_topic>
+      <output_topic>/grasp/cup_blue/state</output_topic>
     </plugin>
   </gazebo>
 

@@ -78,12 +78,32 @@ def _setup(context):
     jtc = spawner("joint_trajectory_controller")
     grip = spawner("gen3_lite_2f_gripper_controller")
 
+    detach_sim_cups = ExecuteProcess(
+        cmd=[
+            "bash", "-c",
+            "for n in $(seq 1 30); do "
+            "  gz topic -l | grep -qx '/grasp/cup_red/detach' && break; "
+            "  sleep 1; "
+            "done; "
+            "for cup in red green blue; do "
+            "  echo \"Auto-detaching $cup...\"; "
+            "  for n in 1 2 3 4 5; do "
+            "    gz topic -t \"/grasp/cup_${cup}/detach\" "
+            "      -m gz.msgs.Empty -p ''; "
+            "    sleep 0.5; "
+            "  done; "
+            "done"
+        ],
+        output="screen",
+    )
+
     return [
         SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH",
                                os.pathsep.join([os.path.dirname(kortex_share),
                                                 os.environ.get("GZ_SIM_RESOURCE_PATH", "")])),
         gz, rsp, bridge,
         TimerAction(period=3.0, actions=[spawn]),
+        TimerAction(period=4.0, actions=[detach_sim_cups]),
         RegisterEventHandler(OnProcessExit(target_action=spawn, on_exit=[jsb])),
         RegisterEventHandler(OnProcessExit(target_action=jsb, on_exit=[jtc, grip])),
     ]
