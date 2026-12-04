@@ -6,7 +6,7 @@ import time
 import numpy as np
 import rclpy
 from builtin_interfaces.msg import Duration
-from control_msgs.action import FollowJointTrajectory
+from control_msgs.action import FollowJointTrajectory, GripperCommand
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
@@ -27,6 +27,14 @@ class GraspExecutor(Node):
             "controller_action",
             "/joint_trajectory_controller/follow_joint_trajectory",
         )
+        self.declare_parameter(
+            "gripper_action",
+            "/gen3_lite_2f_gripper_controller/gripper_cmd",
+        )
+        self.declare_parameter("use_sim_attach", True)
+        self.declare_parameter("gripper_open", 0.0)
+        self.declare_parameter("gripper_closed", 0.7)
+        self.declare_parameter("gripper_max_effort", 20.0)
         self.declare_parameter("cup", "red")
         # x=y=0 selects the known pose for the requested cup. Non-zero values
         # can still be supplied for a custom target.
@@ -45,6 +53,11 @@ class GraspExecutor(Node):
             FollowJointTrajectory,
             self.get_parameter("controller_action").value,
         )
+        self.gripper_client = ActionClient(
+            self,
+            GripperCommand,
+            self.get_parameter("gripper_action").value,
+        )
 
     def _on_joints(self, msg: JointState) -> None:
         index = {name: i for i, name in enumerate(msg.name)}
@@ -57,6 +70,14 @@ class GraspExecutor(Node):
         if not self.client.wait_for_server(timeout_sec=20.0):
             self.get_logger().error("trajectory action server is unavailable")
             return False
+
+        if (
+            not bool(self.get_parameter("use_sim_attach").value)
+            and not self.gripper_client.wait_for_server(timeout_sec=20.0)
+        ):
+            self.get_logger().error("real gripper action server is unavailable")
+            return False
+
         deadline = time.time() + 10.0
         while self.q_now is None and time.time() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
@@ -94,6 +115,49 @@ class GraspExecutor(Node):
         self.get_logger().info(
             f"reached {label}; planned tool xyz={np.round(tip, 4).tolist()}"
         )
+        return True
+
+    def _gripper(self, label: str, position: float) -> bool:
+        if not self.gripper_client.wait_for_server(timeout_sec=10.0):
+            self.get_logger().error("gripper action server is unavailable")
+            return False
+
+        goal = GripperCommand.Goal()
+        goal.command.position = float(position)
+        goal.command.max_effort = float(
+            self.get_parameter("gripper_max_effort").value
+        )
+
+        self.get_logger().info(
+            f"commanding gripper {label}: position={position:.3f}"
+        )
+        future = self.gripper_client.send_goal_async(goal)
+        rclpy.spin_until_future_complete(self, future)
+        handle = future.result()
+
+        if handle is None or not handle.accepted:
+            self.get_logger().error(f"gripper {label} goal was rejected")
+            return False
+
+        result_future = handle.get_result_async()
+        rclpy.spin_until_future_complete(self, result_future)
+        wrapped_result = result_future.result()
+        if wrapped_result is None:
+            self.get_logger().error(f"gripper {label} returned no result")
+            return False
+
+        result = wrapped_result.result
+        self.get_logger().info(
+            f"gripper {label}: position={result.position:.3f}, "
+            f"effort={result.effort:.3f}, stalled={result.stalled}, "
+            f"reached_goal={result.reached_goal}"
+        )
+
+        # A real grasp may complete by stalling against the cup.
+        if not result.reached_goal and not result.stalled:
+            self.get_logger().error(f"gripper {label} did not complete")
+            return False
+
         return True
 
     def _joint_topic(self, command: str) -> bool:
@@ -172,31 +236,55 @@ class GraspExecutor(Node):
             self.get_logger().error(str(exc))
             return False
 
-        attached = False
+        use_sim_attach = bool(self.get_parameter("use_sim_attach").value)
+        gripper_open = float(self.get_parameter("gripper_open").value)
+        gripper_closed = float(self.get_parameter("gripper_closed").value)
+        holding = False
+
         try:
-            if not self._joint_topic("detach"):
-                return False
+            if use_sim_attach:
+                if not self._joint_topic("detach"):
+                    return False
+            else:
+                if not self._gripper("open", gripper_open):
+                    return False
+
             if not self._move("pre-grasp", q_pre, move_time):
                 return False
             if not self._move("grasp", q_grasp, move_time):
                 return False
-            if not self._joint_topic("attach"):
-                return False
-            attached = True
+
+            if use_sim_attach:
+                if not self._joint_topic("attach"):
+                    return False
+            else:
+                if not self._gripper("close", gripper_closed):
+                    return False
+            holding = True
+
             if not self._move("lift", q_pre, move_time):
                 return False
             self.get_logger().info(f"holding the cup for {hold_time:.1f} s")
             time.sleep(hold_time)
             if not self._move("place", q_grasp, move_time):
                 return False
-            if not self._joint_topic("detach"):
-                return False
-            attached = False
+
+            if use_sim_attach:
+                if not self._joint_topic("detach"):
+                    return False
+            else:
+                if not self._gripper("open", gripper_open):
+                    return False
+            holding = False
+
             if not self._move("retreat", q_pre, move_time):
                 return False
         finally:
-            if attached:
-                self._joint_topic("detach")
+            if holding:
+                if use_sim_attach:
+                    self._joint_topic("detach")
+                else:
+                    self._gripper("open", gripper_open)
 
         self.get_logger().info("grasp cycle completed successfully")
         return True
